@@ -1,0 +1,60 @@
+#map {
+    flex: 1;
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+#map svg {
+    position: absolute;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* Color variables shared between circles and legend */
+#map circle,
+.legend > div {
+    --color-departures: steelblue;
+    --color-arrivals: darkorange;
+    --color: color-mix(
+        in oklch,
+        var(--color-departures) calc(100% * var(--departure-ratio)),
+        var(--color-arrivals)
+    );
+}
+
+#map circle {
+    fill: var(--color);
+    fill-opacity: 0.6;
+    stroke: white;
+    stroke-width: 1;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+/* Legend */
+.legend {
+    display: flex;
+    gap: 1px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    overflow: hidden;
+    max-width: 400px;
+}
+
+.legend > div {
+    flex: 1;
+    background: var(--color);
+    padding: 0.4em 0.8em;
+    font-size: 0.8em;
+    font-weight: bold;
+    color: white;
+    text-align: center;
+}
+
+.legend > div:first-child { text-align: left; }
+.legend > div:last-child  { text-align: right; }
